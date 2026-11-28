@@ -7,6 +7,7 @@ service InputMethods {
     rpc PressHotkey(Hotkey) returns (Response);
     rpc PressMouseKey(MouseKey) returns (Response);
     rpc MoveMouse(MouseMove) returns (Response);
+    rpc ScrollMouse(MouseScroll) returns (Response);
     rpc Ping(Empty) returns (Response);
     rpc SetConfig(Config) returns (Config);
     rpc GetConfig(Empty) returns (Config);
@@ -59,6 +60,12 @@ message MouseMove {
     bool relative = 3;
 }
 
+// Scroll distance in logical pixels dragged on the client; the server applies scroll_speed.
+message MouseScroll {
+    float x = 1;
+    float y = 2;
+}
+
 message Response {
     string message = 1;
 }
@@ -66,6 +73,8 @@ message Response {
 message Config {
     optional float cursor_speed = 1;
     optional float cursor_acceleration = 2;
+    optional float scroll_speed = 3;
+    optional float scroll_acceleration = 4;
 }
 
 message Empty {}
